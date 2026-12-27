@@ -46,6 +46,13 @@ violate the selected mode, and `2` for invalid input or usage.
 - Primitive and union type changes
 - Additive versus breaking changes
 
+For heterogeneous arrays, each observed candidate type is compared with its
+matching baseline type, including nested fields. Object samples of the same
+type are merged even when mixed with primitives; fields missing from some
+object samples are inferred as optional. Empty arrays provide no item-type
+evidence. An absent union variant alone is not reported because sampled
+payloads may not contain every possible API response type.
+
 The tool deliberately stays smaller than JSON Schema. It is intended for quick
 contract checks against fixtures, snapshots, and real API responses.
 
